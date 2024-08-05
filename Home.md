@@ -6,23 +6,26 @@ The following wiki contains tutorials for several analysis steps in the correspo
 
 This block describes the processing of a tumor sample snRNA-seq data to demonstrate the detection of subclones and their properties. The R code is could be run on the following test dataset, but it is suitable for the full cohort data is available under EGA submission. Please take into account that all details for the R envirnoment listing required packages as well as their versions.   
 
-In order to create and enter the folder for the analysis of the data it would be required. Below are first steps to assign the environment:
+In order to create and enter the folder for the analysis of the data it would be required. 
+Below are first steps to assign the environment:
 
-`export ONCO_AB_RESDIR=/Path/to/result/dir`
+```
+export ONCO_AB_RESDIR=/Path/to/result/dir`
+export SRC=/Path/to/gitRepoCode`
+```
 
-`SRC=/Path/to/gitRepoCode`
+Futher, target sample details are provided:
 
-`# test sample details`
-
-`SID=MB89`
-
-`RNADIR=MB89_RNA`
-
-`ANN=MB89.CNV_blocks_ann.txt`
-
+```
+SID=MB89
+RNADIR=MB89_RNA
+ANN=MB89.CNV_blocks_ann.txt
+```
 First step of the analysis is general processing of the snRNA-seq data to annotate the input gene expression matrix and prepare for the CNV calling. Additional existing annoitation could be also used for it, as we will follow these steps. It is run via this corresponding R script: 
 
-`Rscript $SRC/snRNAseq/processSnRNAseq.R $SID $RNADIR $ANN`
+```
+Rscript $SRC/snRNAseq/processSnRNAseq.R $SID $RNADIR $ANN
+```
 
 
 
