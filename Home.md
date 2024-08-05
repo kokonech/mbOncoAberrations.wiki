@@ -1,10 +1,13 @@
 
 ***
-The following wiki contains tutorials for several analysis steps in the corresponding manuscript. It could be run under the MacOS/Linux system and  requires bash environment.   
+The following wiki contains tutorials for several analysis steps in the corresponding manuscript. It could be run under the Linux/MacOS system and requires bash environment.   
 
 ## snRNA-seq data processing
 
-This block describes the processing of a tumor sample snRNA-seq data to demonstrate the detection of subclones and their properties. The R code could be run on the following test dataset, but it is suitable for each tumor case in the full cohort data available under EGA submission. Please take into account that all details for the R envirnoment listing required packages as well as their versions are provided here.    
+This block describes the processing of a tumor sample snRNA-seq data to demonstrate the detection of subclones and their properties. The R code could be run on the following test dataset, but it is suitable for each tumor case in the full cohort data available under EGA submission ID GSE253557.  _Note: Publicly avialable shared data has old output format from CellRanger, thus the file input with **genes.tsv.gz** should be renamed into **features.tsv.gz** for support of latest version of Seurat_
+
+
+Please take into account that all details for the R envirnoment listing required packages as well as their versions are provided here.    
 
  
 In order to start the analysis path to result folder as well as main source code of this repo would be required.Below are the first steps to assign the environment:
@@ -18,11 +21,11 @@ Futher, target sample details should be provided as well:
 
 ```
 # sample id
-SID=MB89
+SID=MB183
 # path to input snRNA-seq data in 10x format
-RNADIR=MB89_RNA
+RNADIR=MB183_RNA
 # path to target annotation
-ANN=MB89.CNV_blocks_ann.txt
+ANN=MB183.CNV_blocks_ann.txt
 ```
 First step of the analysis is general processing of the snRNA-seq data to annotate the input gene expression matrix and prepare for the CNV calling. Additional existing annoitation could be also used for it, as we will follow in our example test run. This analysis is launched via corresponding R script: 
 
@@ -57,7 +60,26 @@ Rscript $SRC/snRNAseq/runInferCNV_perSample.R ${SID}_RNA_config.txt
 Take into account that this run could take up to 10 min. After the command is finished in the corresponding result folder with name assigned in configuration all InferCnv results will be located. 
 
 
-
+## snATAC-seq data processing
  
+This block describes the processing of a tumor sample snATAC-seq data.  Similar to snRNA-seq the R code could be run on the test dataset, but it is suitable for each tumor case in the full cohort data available under EGA submission ID GSE253573. Please take into account that all details for the R envirnoment listing required packages as well as their versions are provided here.  
 
+Similar to snRNA-seq, the analysis of snATAC-seq data requires a set of system variables. Below are the first steps to assign the environment:
+
+```
+# envirnoment
+export ONCO_AB_RESDIR=/Path/to/result/dir
+export SRC=/Path/to/gitRepoCode
+# sample id
+SID=MB183
+# path to input snATAC-seq data in 10x format
+ATACDIR=MB183_ATAC
+```
+
+Main processing is launched via the following command:
+```
+cd $ONCO_AB_RESDIR
+Rscript $SRC/snATACseq/processSnATACseq.R $SID $ATACDIR
+```
+It performs QC filtering, normalization and clustering of the corresponding data, as well as saving the results (UMAP figures and output matrices). The provided annoitation is not required, but can be used already to provided the corresponding annoitation. Note that this code requires up to 10 min of run time and up to 10 GB RAM even on a small test sample. 
 
