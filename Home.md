@@ -62,7 +62,7 @@ Take into account that this run could take up to 10 min. After the command is fi
 
 ## snATAC-seq data processing
  
-This block describes the processing of a tumor sample snATAC-seq data.  Similar to snRNA-seq the R code could be run on the test dataset, but it is suitable for each tumor case in the full cohort data available under EGA submission ID GSE253573. Please take into account that all details for the R envirnoment listing required packages as well as their versions are provided here.  
+This block describes the processing of a tumor sample snATAC-seq data.  Similar to snRNA-seq the R code could be run on the test dataset, but it is suitable for each tumor case in the full cohort data available under EGA submission ID GSE253573. 
 
 Similar to snRNA-seq, the analysis of snATAC-seq data requires a set of system variables. Below are the first steps to assign the environment:
 
