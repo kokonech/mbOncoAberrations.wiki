@@ -1,6 +1,6 @@
 
 ***
-The following wiki contains tutorials for several analysis steps in the corresponding manuscript. It could be run under the MacOS/Linux system and  requires simple bash commands.   
+The following wiki contains tutorials for several analysis steps in the corresponding manuscript. It could be run under the MacOS/Linux system and  requires bash environment.   
 
 ## snRNA-seq data processing
 
