@@ -81,5 +81,5 @@ Main processing is launched via the following command:
 cd $ONCO_AB_RESDIR
 Rscript $SRC/snATACseq/processSnATACseq.R $SID $ATACDIR
 ```
-It performs QC filtering, normalization and clustering of the corresponding data, as well as saving the results (UMAP figures and output matrices). The provided annoitation is not required, but can be used already to provided the corresponding annoitation. Note that this code requires up to 10 min of run time and up to 10 GB RAM even on a small test sample. 
+It performs QC filtering, normalization and clustering of the corresponding data, as well as saving the results (UMAP figures and output matrices). The provided annoitation is not required, but can be used already to provided the corresponding annoitation. Note that this code requires up to 10 min of run time and up to 5 GB RAM even on a small test sample. 
 
