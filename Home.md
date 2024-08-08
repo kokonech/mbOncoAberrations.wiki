@@ -74,12 +74,46 @@ export SRC=/Path/to/gitRepoCode
 SID=MB183
 # path to input snATAC-seq data in 10x format
 ATACDIR=MB183_ATAC
+ATACANN=MB183_ATAC.CNV_blocks_ann.txt
 ```
 
 Main processing is launched via the following command:
 ```
 cd $ONCO_AB_RESDIR
-Rscript $SRC/snATACseq/processSnATACseq.R $SID $ATACDIR
+Rscript $SRC/snATACseq/processSnATACseq.R $SID $ATACDIR 
 ```
-It performs QC filtering, normalization and clustering of the corresponding data, as well as saving the results (UMAP figures and output matrices). The provided annoitation is not required, but can be used already to provided the corresponding annoitation. Note that this code requires up to 10 min of run time and up to 5 GB RAM even on a small test sample. 
+It performs QC filtering, normalization and clustering of the corresponding data, as well as saving the results (UMAP figures and output matrices). The provided annotation is not required, but can be used already to provided the corresponding annoitation as we show in this example. Note that this code requires up to 8 min of run time and up to 4 GB RAM.
+
+In our ATAC example we use large amount of cells (~8K). It might be useful to perform meta-cells formation to improve the visualization of CNV result as well as decrease the running time. For this custom script could be used that allows to perform:
+```
+Rscript $SRC/util/metacells_extract.R $SID ${SID}_obj.RDS $ATACANN
+```
+It goes through annotation using specific target column and merges the cells in to blocks n=5 into metacells, aftewards output meta-cells counts table. By default it expects "seurat_cluster" in loaded R object, but custom annoitation can be also provided. 
+
+Finally, we perform CNV calling on the meta-cells. For this purpose custom reference is prepared: 
+```
+default:
+    resName : "MB183_ATAC_clusters_n3"
+    countsFile : "MB183_ATAC_raw_matrix_metacells.txt.gz"
+    annFile : "MB183_ATAC_annotation_metacells.tsv"
+    customRef : "MB183_ATAC_ATAC_cnv_ref.txt"
+    cutOff : 0.1
+    refGroups : "Normal"
+    numClusters : 3
+```
+Note that for snATAC-seq data custom reference is required to provide coordinsates of the signals, standard gene reference won't be suitable. For this purpose it was generated via previous R script and included into configuration under the block customRef. All other options reflect snRNA-seq analysis.
+
+Finally the following command is launched:
+```
+Rscript $SRC/snRNAseq/runInferCNV_perSample.R ${SID}_config.txt
+```
+It runs up to 20 min. The full result will include all infercnv.pdf showing the subclone formation and split MYCN signal. 
+
+
+
+
+
+
+
+
 
