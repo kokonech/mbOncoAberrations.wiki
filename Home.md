@@ -111,7 +111,7 @@ default:
     refGroups : "Normal"
     numClusters : 3
 ```
-Note that for snATAC-seq data custom reference is required to provide coordinates of the signals while standard gene reference won't be suitable. This required annotation was already generated via previous R script and included into configuration under the block customRef. Also, cutOff should be increased since meta-cells have more signal of expression. All other options reflect snRNA-seq analysis.
+Note that for snATAC-seq data custom reference is required to provide coordinates of the signals while standard gene reference won't be suitable. This required annotation was already generated via previous R script and included into configuration under the block customRef. Also, cutOff should be increased since merged meta-cells have stronger signal / expression. All other options reflect snRNA-seq analysis.
 
 Finally the following command is launched:
 ```
