@@ -107,11 +107,11 @@ default:
     countsFile : "MB183_ATAC_raw_matrix_metacells.txt.gz"
     annFile : "MB183_ATAC_annotation_metacells.tsv"
     customRef : "MB183_ATAC_ATAC_cnv_ref.txt"
-    cutOff : 0.1
+    cutOff : 0.25
     refGroups : "Normal"
     numClusters : 3
 ```
-Note that for snATAC-seq data custom reference is required to provide coordinates of the signals while standard gene reference won't be suitable. This required annotation was already generated via previous R script and included into configuration under the block customRef. All other options reflect snRNA-seq analysis.
+Note that for snATAC-seq data custom reference is required to provide coordinates of the signals while standard gene reference won't be suitable. This required annotation was already generated via previous R script and included into configuration under the block customRef. Also, cutOff should be increased since meta-cells have more signal of expression. All other options reflect snRNA-seq analysis.
 
 Finally the following command is launched:
 ```
