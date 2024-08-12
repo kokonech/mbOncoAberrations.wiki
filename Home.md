@@ -15,7 +15,7 @@ Also, we share the expected results as well as tested R environment [here](https
 This block describes the processing of a tumor sample snRNA-seq data to demonstrate the detection of subclones and their properties. The provided code could be run on the corresponding test dataset, but it is suitable for each tumor case in the full cohort data available under EGA submission ID GSE253557.  _Note: Publicly avialable shared data has old output format from CellRanger, thus the file input with **genes.tsv.gz** should be renamed into **features.tsv.gz** for support of latest version of Seurat_
 
 
-Please take into account that all details for the R envirnoment listing required packages as well as their versions provided [here](https://drive.google.com/file/d/1Fl447EAJB9jYlB6mj2w8fCcxUQJZMNP3/view?usp=drive_link).    
+Please take into account that all details for the test R environment listing required packages as well as their versions provided [here](https://drive.google.com/file/d/1Fl447EAJB9jYlB6mj2w8fCcxUQJZMNP3/view?usp=drive_link).    
 
  
 In order to start the analysis path to result folder as well as main source code of this repo would be required. Below are the first steps to assign the environment:
