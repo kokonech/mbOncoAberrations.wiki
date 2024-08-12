@@ -92,7 +92,7 @@ Main processing is launched via the following command:
 cd $ONCO_AB_RESDIR
 Rscript $SRC/snATACseq/processAtacTumorSampleSV4.R $SID $ATACDIR $ATACANN 
 ```
-It performs QC filtering, normalization and clustering of the corresponding data, as well as saving the results (UMAP figures and output matrices). The provided annotation is not required, but can be used already to provided the corresponding annoitation as we show in this example. Note that this code requires up to 8 min of run time and up to 4 GB RAM.
+It performs QC filtering, normalization and clustering of the corresponding data, as well as saving the results (UMAP figures and output matrices). The provided annotation is not required, but can be used already to provide the corresponding subclone assignments as we show in this example. Note that this code requires up to 10 min of run time and up to 4 GB RAM.
 
 In our ATAC example we use large amount of cells (~8K). It might be useful to perform meta-cells formation to improve the visualization of CNV result as well as decrease the running time. For this custom script could be used that allows to perform:
 ```
@@ -111,7 +111,7 @@ default:
     refGroups : "Normal"
     numClusters : 3
 ```
-Note that for snATAC-seq data custom reference is required to provide coordinsates of the signals and standard gene reference won't be suitable. This required annoitation was already generated via previous R script and included into configuration under the block customRef. All other options reflect snRNA-seq analysis.
+Note that for snATAC-seq data custom reference is required to provide coordinates of the signals while standard gene reference won't be suitable. This required annotation was already generated via previous R script and included into configuration under the block customRef. All other options reflect snRNA-seq analysis.
 
 Finally the following command is launched:
 ```
