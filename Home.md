@@ -31,11 +31,11 @@ Futher, target sample details should be provided as well:
 
 ```
 # sample id
-SID=MB183
+SID=MB183_sub
 # path to input snRNA-seq data in 10x format
 RNADIR=MB183_RNA_data
 # path to target annotation
-ANN=MB183.CNV_blocks_ann.txt
+ANN=MB183.CNV_blocks_ann.subsample.txt
 ```
 First step of the analysis is general processing of the snRNA-seq data to annotate the input gene expression matrix and prepare for the CNV calling. Additional existing annoitation could be also used for it to pre-select the cells, as we will follow in our example test run. The annotation file contains a subset of cells and subclones that were identified from our initial analysis. The procedure is launched via corresponding R script: 
 
@@ -65,7 +65,7 @@ All options could be checked from the source code. The main required input are t
 
 The launched command looks like this:
 ```
-Rscript $SRC/snRNAseq/runInferCNV_perSample.R ${SID}_RNA_config.txt
+Rscript $SRC/snRNAseq/runInferCNV_perSample.R ${SID}_RNA.infercnv_config.txt
 ```
 Take into account that this run could take up to 10 min. After the command is finished in the corresponding result folder with name assigned in configuration all InferCnv results will be located. 
 
@@ -115,7 +115,7 @@ Note that for snATAC-seq data custom reference is required to provide coordinsat
 
 Finally the following command is launched:
 ```
-Rscript $SRC/snRNAseq/runInferCNV_perSample.R ${SID}_config.txt
+Rscript $SRC/snRNAseq/runInferCNV_perSample.R ${SID}.infercnv_config.txt
 ```
 It runs up to 20 min. The full result will include all infercnv.pdf showing the subclone formation and split MYCN signal. 
 
