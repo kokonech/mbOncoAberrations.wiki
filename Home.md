@@ -8,7 +8,7 @@ To demonstrate how the subclone identificaton was performed from 10X single nucl
 
 In order to start the tutorial please download this full folder and use it as a main work directory. 
 
-Also, we share the expected results as well as tested R environment [here](https://drive.google.com/drive/folders/1o0ki46gV56BhKsaXLShu_6eAkwoBsYVa?usp=drive_link). This might be useful resource to check R packages versions and expected results.
+Also, we share the test results as well as details about R environment [here](https://drive.google.com/drive/folders/1o0ki46gV56BhKsaXLShu_6eAkwoBsYVa?usp=drive_link). This might be useful resource to check R packages versions and expected results.
 
 ## snRNA-seq data processing
 
