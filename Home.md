@@ -4,11 +4,11 @@ The following wiki contains tutorials for several analysis steps in the correspo
 
 ## Test input data
 
-To demonstrate how the subclone identificaton was performed from 10X single nuclei multi-omics data we prepared example test data set for a MYCN tumor case including both snRNA-seq and snATAC-seq data as well as cells annoitation to extract. All the materials are available here:
+To demonstrate how the subclone identificaton was performed from 10X single nuclei multi-omics data we prepared example test data set for a MYCN tumor case including both snRNA-seq and snATAC-seq data as well as cells annoitation to extract. All the materials are available [here](https://drive.google.com/drive/folders/1PIyJWCLYVd9D0dsB8EVTpbdiGiJrmjAJ?usp=drive_link)
 
 In order to start the tutorial please download this full folder and use it as a main work directory. 
 
-Also, in the subfolder test_example expected results are available as well as tested R environment. This might be useful to check if results much to expected. 
+Also, we share the expected results are available as well as tested R environment here. This might be useful to check for inspection.
 
 ## snRNA-seq data processing
 
