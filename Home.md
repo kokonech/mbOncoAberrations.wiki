@@ -4,11 +4,11 @@ The following wiki contains tutorials for several analysis steps in the correspo
 
 ## Test input data
 
-To demonstrate how the subclone identificaton was performed from 10X single nuclei multi-omics data we prepared example test data set for a MYCN tumor case including both snRNA-seq and snATAC-seq data as well as cells annoitation to extract. All the materials are available [here](https://drive.google.com/drive/folders/1PIyJWCLYVd9D0dsB8EVTpbdiGiJrmjAJ?usp=drive_link)
+To demonstrate how the subclone identificaton was performed from 10X single nuclei multi-omics data we prepared example test data set for a MYCN tumor case including both snRNA-seq and snATAC-seq data as well as cells annoitation to extract. All the materials for test run are available [here](https://drive.google.com/drive/folders/1PIyJWCLYVd9D0dsB8EVTpbdiGiJrmjAJ?usp=drive_link)
 
 In order to start the tutorial please download this full folder and use it as a main work directory. 
 
-Also, we share the expected results are available as well as tested R environment here. This might be useful to check for inspection.
+Also, we share the expected results as well as tested R environment [here](https://drive.google.com/drive/folders/1o0ki46gV56BhKsaXLShu_6eAkwoBsYVa?usp=drive_link). This might be useful resource to check R packages versions and expected results.
 
 ## snRNA-seq data processing
 
@@ -90,7 +90,7 @@ ATACANN=MB183_ATAC.CNV_blocks_ann.txt
 Main processing is launched via the following command:
 ```
 cd $ONCO_AB_RESDIR
-Rscript $SRC/snATACseq/processSnATACseq.R $SID $ATACDIR 
+Rscript $SRC/snATACseq/processAtacTumorSampleSV4.R $SID $ATACDIR $ATACANN 
 ```
 It performs QC filtering, normalization and clustering of the corresponding data, as well as saving the results (UMAP figures and output matrices). The provided annotation is not required, but can be used already to provided the corresponding annoitation as we show in this example. Note that this code requires up to 8 min of run time and up to 4 GB RAM.
 
