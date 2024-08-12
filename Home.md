@@ -98,7 +98,7 @@ In our ATAC example we use large amount of cells (~8K). It might be useful to pe
 ```
 Rscript $SRC/util/metacells_extract.R $SID ${SID}_obj.RDS $ATACANN
 ```
-It goes through annotation using specific target column and merges the cells in to blocks n=5 into metacells, aftewards output meta-cells counts table. By default it expects "seurat_cluster" in loaded R object, but custom annoitation can be also provided. 
+It goes through annotation using specific target column and merges the cells into blocks of n=5 cells as meta-cells, aftewards the output are meta-cells counts table and annotations in assignment. By default it expects "seurat_cluster" in loaded R object to merge cells into meta-cells within clusters, but custom annotation can be provided via corresponding option. 
 
 Finally, we perform CNV calling on the meta-cells. For this purpose custom reference is prepared: 
 ```
