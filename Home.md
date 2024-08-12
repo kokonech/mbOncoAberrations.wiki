@@ -2,18 +2,28 @@
 ***
 The following wiki contains tutorials for several analysis steps in the corresponding manuscript. It could be run under the Linux/MacOS system and requires bash environment.   
 
+## Test input data
+
+To demonstrate how the subclone identificaton was performed from 10X single nuclei multi-omics data we prepared example test data set for a MYCN tumor case including both snRNA-seq and snATAC-seq data as well as cells annoitation to extract. All the materials are available here:
+
+In order to start the tutorial please download this full folder and use it as a main work directory. 
+
+Also, in the subfolder test_example expected results are available as well as tested R environment. This might be useful to check if results much to expected. 
+
 ## snRNA-seq data processing
 
-This block describes the processing of a tumor sample snRNA-seq data to demonstrate the detection of subclones and their properties. The R code could be run on the following test dataset, but it is suitable for each tumor case in the full cohort data available under EGA submission ID GSE253557.  _Note: Publicly avialable shared data has old output format from CellRanger, thus the file input with **genes.tsv.gz** should be renamed into **features.tsv.gz** for support of latest version of Seurat_
+This block describes the processing of a tumor sample snRNA-seq data to demonstrate the detection of subclones and their properties. The provided code could be run on the corresponding test dataset, but it is suitable for each tumor case in the full cohort data available under EGA submission ID GSE253557.  _Note: Publicly avialable shared data has old output format from CellRanger, thus the file input with **genes.tsv.gz** should be renamed into **features.tsv.gz** for support of latest version of Seurat_
 
 
-Please take into account that all details for the R envirnoment listing required packages as well as their versions are provided here.    
+Please take into account that all details for the R envirnoment listing required packages as well as their versions provided here.    
 
  
-In order to start the analysis path to result folder as well as main source code of this repo would be required.Below are the first steps to assign the environment:
+In order to start the analysis path to result folder as well as main source code of this repo would be required. Below are the first steps to assign the environment:
 
 ```
+# main work directory
 export ONCO_AB_RESDIR=/Path/to/result/dir
+# path to the repo source code
 export SRC=/Path/to/gitRepoCode
 ```
 
@@ -23,17 +33,17 @@ Futher, target sample details should be provided as well:
 # sample id
 SID=MB183
 # path to input snRNA-seq data in 10x format
-RNADIR=MB183_RNA
+RNADIR=MB183_RNA_data
 # path to target annotation
 ANN=MB183.CNV_blocks_ann.txt
 ```
-First step of the analysis is general processing of the snRNA-seq data to annotate the input gene expression matrix and prepare for the CNV calling. Additional existing annoitation could be also used for it, as we will follow in our example test run. This analysis is launched via corresponding R script: 
+First step of the analysis is general processing of the snRNA-seq data to annotate the input gene expression matrix and prepare for the CNV calling. Additional existing annoitation could be also used for it to pre-select the cells, as we will follow in our example test run. The annotation file contains a subset of cells and subclones that were identified from our initial analysis. The procedure is launched via corresponding R script: 
 
 ```
 cd $ONCO_AB_RESDIR
 Rscript $SRC/snRNAseq/processSnRNAseq.R $SID $RNADIR $ANN
 ```
-Result of this script run is a set of files inlcuding visualization plot PDFs ( UMAPs ), text output (DEG, input for Infercnv) and combined RDS object.
+Result of this script run is a set of files inlcuding visualization plot PDFs ( UMAPs ), text output (DEG, input for Infercnv) and combined RDS object. In general it repeats standard Seurat analysis steps (normalization, clustering, DEG calling), however some specfic unique options are also included, e.g. output annoitation and raw counts matrix in format for InferCNV. 
 
 Next step is to classify the cells in assoication to particular annoitation - medulloblastoma G34 specific single cell proprties : A (proliferation), B (progenitor-like activity) and C (differentation). It is launched via following command: 
 ```
@@ -71,9 +81,9 @@ Similar to snRNA-seq, the analysis of snATAC-seq data requires a set of system v
 export ONCO_AB_RESDIR=/Path/to/result/dir
 export SRC=/Path/to/gitRepoCode
 # sample id
-SID=MB183
+SID=MB183_ATAC
 # path to input snATAC-seq data in 10x format
-ATACDIR=MB183_ATAC
+ATACDIR=MB183_ATAC_data
 ATACANN=MB183_ATAC.CNV_blocks_ann.txt
 ```
 
@@ -101,7 +111,7 @@ default:
     refGroups : "Normal"
     numClusters : 3
 ```
-Note that for snATAC-seq data custom reference is required to provide coordinsates of the signals, standard gene reference won't be suitable. For this purpose it was generated via previous R script and included into configuration under the block customRef. All other options reflect snRNA-seq analysis.
+Note that for snATAC-seq data custom reference is required to provide coordinsates of the signals and standard gene reference won't be suitable. This required annoitation was already generated via previous R script and included into configuration under the block customRef. All other options reflect snRNA-seq analysis.
 
 Finally the following command is launched:
 ```
