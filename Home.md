@@ -4,15 +4,18 @@ The following wiki contains tutorials for several analysis steps in the correspo
 
 ## Test input data
 
-To demonstrate how the subclone identificaton was performed from 10X single nuclei multi-omics data we prepared example test data set for a MYCN tumor case including both snRNA-seq and snATAC-seq data as well as cells annotation to extract. All the materials for test run are available [here](https://drive.google.com/drive/folders/1PIyJWCLYVd9D0dsB8EVTpbdiGiJrmjAJ?usp=drive_link)
+Main folder with all shared results is located [here](https://drive.google.com/drive/folders/1DO1bMfRq7W6nPWBR9axlh8csKtQH9JgZ?usp=drive_link).
+
+To demonstrate how the subclone identificaton was performed from 10X single nuclei multi-omics data we prepared example test data set for a medulloblastoma Group 3/4 MYCN tumor case including both snRNA-seq and snATAC-seq data as well as cells annotation to extract. All the materials for test run are available [here](https://drive.google.com/drive/folders/1PIyJWCLYVd9D0dsB8EVTpbdiGiJrmjAJ?usp=drive_link)
 
 In order to start the tutorial please download this full folder and use it as a main work directory. 
 
 Also, we share the test results as well as details about R environment [here](https://drive.google.com/drive/folders/1o0ki46gV56BhKsaXLShu_6eAkwoBsYVa?usp=drive_link). This might be useful resource to check R packages versions and expected results.
 
+
 ## snRNA-seq data processing
 
-This block describes the processing of a tumor sample snRNA-seq data to demonstrate the detection of subclones and their properties. The provided code could be run on the corresponding test dataset, but it is suitable for each tumor case in the full cohort data available under EGA submission ID GSE253557.  _Note: Publicly avialable shared data has old output format from CellRanger, thus the file input with **genes.tsv.gz** should be renamed into **features.tsv.gz** for support of latest version of Seurat_
+This block describes the processing of a tumor sample snRNA-seq data to demonstrate the detection of subclones and their properties. The provided code could be run on the corresponding test dataset, but it is suitable for each tumor case in the full cohort data available under EGA submission ID GSE253557.  _Note: Publicly avialable shared data has old output format from CellRanger, thus the file input with **genes.tsv.gz** should be renamed into **features.tsv.gz** for support of latest version of Seurat._ Also the subclone annotation per sample is avaialble [here](https://drive.google.com/drive/folders/1CzBOPGT5_oeOX3dkhCX1iDp4dZuZYzUt?usp=drive_link). 
 
 
 Please take into account that all details for the test R environment listing required packages as well as their versions provided [here](https://drive.google.com/file/d/1Fl447EAJB9jYlB6mj2w8fCcxUQJZMNP3/view?usp=drive_link).    
@@ -45,7 +48,7 @@ Rscript $SRC/snRNAseq/processSnRNAseq.R $SID $RNADIR $ANN
 ```
 Result of this script run is a set of files inlcuding visualization plot PDFs ( UMAPs ), text output (DEG, input for Infercnv) and combined RDS object. In general it repeats standard Seurat analysis steps (normalization, clustering, DEG calling), however some specfic unique options are also included, e.g. output annoitation and raw counts matrix in format for InferCNV. 
 
-Next step is to classify the cells in assoication to particular annoitation - medulloblastoma G34 specific single cell proprties : A (proliferation), B (progenitor-like activity) and C (differentation). It is launched via following command: 
+Next step is to classify the cells in assoication to particular annotation - medulloblastoma G34 specific single cell proprties : A (proliferation), B (progenitor-like activity) and C (differentation). It is launched via following command: 
 ```
 Rscript $SRC/snRNAseq/runGsvaPerCell.R ${SID}_obj.RDS
 ```
@@ -72,7 +75,7 @@ Take into account that this run could take up to 10 min. After the command is fi
 
 ## snATAC-seq data processing
  
-This block describes the processing of a tumor sample snATAC-seq data.  Similar to snRNA-seq the R code could be run on the test dataset, but it is suitable for each tumor case in the full cohort data available under EGA submission ID GSE253573. Test R environment could be checked [here](https://drive.google.com/file/d/1Fl447EAJB9jYlB6mj2w8fCcxUQJZMNP3/view?usp=drive_link).
+This block describes the processing of a tumor sample snATAC-seq data.  Similar to snRNA-seq the R code could be run on the test dataset, but it is suitable for each tumor case in the full cohort data available under EGA submission ID GSE253573, while subclone annotation per sample can be downloaded from [here](https://drive.google.com/drive/folders/1ZoZpnpftHjJxuZeDDGuAPWwpLqPBk0zV?usp=drive_link). Test R environment could be checked [here](https://drive.google.com/file/d/1Fl447EAJB9jYlB6mj2w8fCcxUQJZMNP3/view?usp=drive_link). 
 
 Similar to snRNA-seq, the analysis of snATAC-seq data requires a set of system variables. Below are the first steps to assign the environment:
 
