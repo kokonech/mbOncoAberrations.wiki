@@ -4,7 +4,7 @@ The following wiki contains tutorials for several analysis steps in the correspo
 
 ## Test input data
 
-Main folder with all shared results is located [here](https://drive.google.com/drive/folders/1DO1bMfRq7W6nPWBR9axlh8csKtQH9JgZ?usp=drive_link).
+Main folder with all shared data and results for tutorial is located [here](https://drive.google.com/drive/folders/1DO1bMfRq7W6nPWBR9axlh8csKtQH9JgZ?usp=drive_link).
 
 To demonstrate how the subclone identificaton was performed from 10X single nuclei multi-omics data we prepared example test data set for a medulloblastoma Group 3/4 MYCN tumor case including both snRNA-seq and snATAC-seq data as well as cells annotation to extract. All the materials for test run are available [here](https://drive.google.com/drive/folders/1PIyJWCLYVd9D0dsB8EVTpbdiGiJrmjAJ?usp=drive_link)
 
