@@ -62,7 +62,7 @@ default:
     annFile : "MB183_sub_cnv_ann.txt"
     cutOff : 0.1
     refGroups : "Normal"
-    numClusters : 3
+    numClusters : 2
 ```
 All options could be checked from the source code. The main required input are the result name, input counts matrix, annotation to assign non-tumor cells (named via refGroups param). Additional option shown in this example are also number of clusters cut limit and cut-off.
 
