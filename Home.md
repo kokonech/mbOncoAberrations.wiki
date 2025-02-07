@@ -124,7 +124,7 @@ It runs up to 20 min. The full result will include all infercnv.pdf showing the 
 
 ## Meta-cells usage verification 
 
-Meta-cells approach that we applied in our study is quite beneficial since it improves the visual inspection and also decreases memory/run time for the CNV calling. However it might have certain biases for selection of target merging since it's typically based on the usage of specific annotation e.g. cells clustering. In order to measure the correctness of this method there are two possible approaches. Note that both are strongly dependent on locations were computed results from previous steps (Seurat/Signac analysis, InferCnv calling) are already stored.  
+Meta-cells approach that we applied in [our study](https://www.biorxiv.org/content/10.1101/2024.02.09.579690v1.full) is quite beneficial since it improves the visual inspection and also decreases memory/run time for the CNV calling. However it might have certain biases for selection of target merging since it's typically based on the usage of specific annotation e.g. cells clustering. In order to measure the correctness of this method there are two possible approaches. Note that both are strongly dependent on locations were computed results from previous steps (Seurat/Signac analysis, InferCnv calling) are already stored.  
 
 First, the purity between subclones derived from CNV calling and clustering can be estimated. Here's the code how we performed this comparison in our study on a subset of cases (n=6):
 ```
@@ -136,7 +136,7 @@ Further, visual inspection could be also helpful to see how the subclones lie on
 Rscript $SRC/snRNAseq/plotInferCnvClusteringUmap.R $SID
 ```
 
-These tests could be applied both on snRNA-seq and snATAC-seq accordingly.
+These tests could be applied both on snRNA-seq and snATAC-seq accordingly. We share full results per sample for subclone annoitation for our study [here](https://drive.google.com/drive/folders/1f2Tb_yYUz-RY-G2FKMWUEf2KVeMEz0AT?usp=sharing).
 
 
 
