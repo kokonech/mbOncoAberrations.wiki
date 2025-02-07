@@ -122,6 +122,24 @@ Rscript $SRC/snRNAseq/runInferCNV_perSample.R ${SID}.infercnv_config.txt
 ```
 It runs up to 20 min. The full result will include all infercnv.pdf showing the subclone formation and split MYCN signal. 
 
+## Meta-cells usage verification 
+
+Meta-cells approach that we applied in our study is quite beneficial since it improves the visual inspection and also decreases memory/run time for the CNV calling. However it might have certain biases for selection of target merging since it's typically based on the usage of specific annotation e.g. cells clustering. In order to measure the correctness of this method there are two possible approaches. 
+
+First, the purity between subclones derived from CNV calling and clustering : visual inspection of match and purity match. Here's the code how we performed this comparison in our study on a subset of cases:
+
+
+Further, visual inspection could be also helpful to see how the subclones lie on cells. For this purpose we have used the following code to load the clusters derived with InferCnv to annoitation and visualization via Seurat:
+
+
+
+
+
+
+
+
+
+
 
 
 
