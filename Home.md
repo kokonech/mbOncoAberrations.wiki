@@ -124,12 +124,18 @@ It runs up to 20 min. The full result will include all infercnv.pdf showing the 
 
 ## Meta-cells usage verification 
 
-Meta-cells approach that we applied in our study is quite beneficial since it improves the visual inspection and also decreases memory/run time for the CNV calling. However it might have certain biases for selection of target merging since it's typically based on the usage of specific annotation e.g. cells clustering. In order to measure the correctness of this method there are two possible approaches. 
+Meta-cells approach that we applied in our study is quite beneficial since it improves the visual inspection and also decreases memory/run time for the CNV calling. However it might have certain biases for selection of target merging since it's typically based on the usage of specific annotation e.g. cells clustering. In order to measure the correctness of this method there are two possible approaches. Note that both are strongly dependent on locations were computed results from previous steps (Seurat/Signac analysis, InferCnv calling) are already stored.  
 
-First, the purity between subclones derived from CNV calling and clustering : visual inspection of match and purity match. Here's the code how we performed this comparison in our study on a subset of cases:
+First, the purity between subclones derived from CNV calling and clustering can be estimated. Here's the code how we performed this comparison in our study on a subset of cases (n=6):
+```
+Rscript $SRC/snRNAseq/compareCnvToSeuratClustering.R
+```
 
+Further, visual inspection could be also helpful to see how the subclones lie on cells. For this purpose we have used the following code to load the clusters derived with InferCnv to annoitation and perform visualization via Seurat:
+```
+Rscript $SRC/snRNAseq/plotInferCnvClusteringUmap.R $SID
+```
 
-Further, visual inspection could be also helpful to see how the subclones lie on cells. For this purpose we have used the following code to load the clusters derived with InferCnv to annoitation and visualization via Seurat:
 
 
 
