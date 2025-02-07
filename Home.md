@@ -136,7 +136,7 @@ Further, visual inspection could be also helpful to see how the subclones lie on
 Rscript $SRC/snRNAseq/plotInferCnvClusteringUmap.R $SID
 ```
 
-
+These tests could be applied both on snRNA-seq and snATAC-seq accordingly.
 
 
 
