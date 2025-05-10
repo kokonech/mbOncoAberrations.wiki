@@ -1,6 +1,6 @@
 
 ***
-The following wiki contains tutorials for several analysis steps in the corresponding [manuscript](https://www.biorxiv.org/content/10.1101/2024.02.09.579690v1.full). It could be run under the Linux/MacOS system and requires bash environment. If case of any questions/problems/comments, create a github issue or contact the repo owners directly. 
+The following wiki contains tutorials for several analysis steps in the corresponding [manuscript](https://www.nature.com/articles/s41586-025-08973-5). It could be run under the Linux/MacOS system and requires bash environment. If case of any questions/problems/comments, create a github issue or contact the repo owners directly. 
 
 ## Test input data
 
