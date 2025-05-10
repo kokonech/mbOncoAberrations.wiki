@@ -75,6 +75,8 @@ Take into account that this run could take up to 10 min. After the command is fi
 
 ## snATAC-seq data processing
  
+Update 09.05.2025 : this analysis part is now also available as a bioinformatics tool, check [atacInferCnv github repo](https://github.com/kokonech/atacInferCnv)  for details  
+
 This block describes the processing of a tumor sample snATAC-seq data.  Similar to snRNA-seq the R code could be run on the test dataset, but it is suitable for each tumor case in the full cohort data available under EGA submission ID GSE253573, while subclone annotation per sample can be downloaded from [here](https://drive.google.com/drive/folders/1ZoZpnpftHjJxuZeDDGuAPWwpLqPBk0zV?usp=drive_link). Test R environment could be checked [here](https://drive.google.com/file/d/1Fl447EAJB9jYlB6mj2w8fCcxUQJZMNP3/view?usp=drive_link). 
 
 Similar to snRNA-seq, the analysis of snATAC-seq data requires a set of system variables. Below are the first steps to assign the environment:
